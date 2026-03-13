@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Voice Emotion Detection</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+text-align:center;
+padding-top:120px;
+color:white;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:white;
+color:#0072ff;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#f0f0f0;
+}
+
+.wave{
+display:flex;
+justify-content:center;
+margin-top:30px;
+visibility:hidden;
+}
+
+.wave span{
+width:10px;
+height:40px;
+margin:5px;
+background:white;
+animation:wave 1s infinite;
+}
+
+.wave span:nth-child(2){animation-delay:0.1s}
+.wave span:nth-child(3){animation-delay:0.2s}
+.wave span:nth-child(4){animation-delay:0.3s}
+.wave span:nth-child(5){animation-delay:0.4s}
+
+@keyframes wave{
+0%{height:20px}
+50%{height:60px}
+100%{height:20px}
+}
+
+.result{
+margin-top:30px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Voice Emotion Detection</h2>
+
+<button onclick="startVoice()">🎤 Start Speaking</button>
+
+<button onclick="stopVoice()">⏹ Stop</button>
+
+<div class="wave" id="wave">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="result" id="result"></div>
+
+<br>
+
+<a href="/">
+<button>⬅ Back</button>
+</a>
+
+<script>
+
+function startVoice(){
+
+document.getElementById("result").innerHTML="Listening..."
+document.getElementById("wave").style.visibility="visible"
+
+}
+
+function stopVoice(){
+
+document.getElementById("wave").style.visibility="hidden"
+
+fetch("/voice_emotion")
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("result").innerHTML=
+"You said : "+data.text+"<br><br>"+
+"Emotion : "+data.emotion+"<br>"+
+"Confidence : "+data.confidence+"%"
+
+})
+
+.catch(err=>{
+
+document.getElementById("result").innerHTML="Error detecting voice"
+
+})
+
+}
+
+</script>
+
+</body>
+
+</html>

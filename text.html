@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Emotion</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+text-align:center;
+padding-top:120px;
+}
+
+input{
+padding:12px;
+width:300px;
+border-radius:8px;
+border:none;
+}
+
+button{
+padding:12px 25px;
+margin-top:10px;
+border:none;
+background:#ff5f6d;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.result{
+font-size:22px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Text Emotion Detection</h2>
+
+<form action="/text" method="post">
+
+<input type="text" name="text" placeholder="Type your sentence">
+
+<br><br>
+
+<button type="submit">Detect Emotion</button>
+
+</form>
+
+<div class="result">
+
+{% if result %}
+Emotion : {{result}} <br>
+Confidence : {{confidence}} %
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">
+<button>Back</button>
+</a>
+
+</body>
+</html>

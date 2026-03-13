@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dataset Accuracy</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#f7971e,#ffd200);
+text-align:center;
+padding-top:120px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+background:#ff6a00;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.result{
+margin-top:30px;
+font-size:28px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Dataset Accuracy Test</h2>
+
+<a href="/accuracy">
+<button>Run Accuracy Test</button>
+</a>
+
+<div class="result">
+
+{% if accuracy %}
+Accuracy : {{accuracy}} %
+{% endif %}
+
+</div>
+
+<br>
+
+<a href="/">
+<button>Back</button>
+</a>
+
+</body>
+</html>
